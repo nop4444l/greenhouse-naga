@@ -1,0 +1,17 @@
+# Rahasia: jangan pernah di-commit
+.env
+.env.*
+!.env.example
+*.local
+
+# Hasil build & paket
+node_modules/
+dist/
+.vercel/
+
+# Editor & sistem
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

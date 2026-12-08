@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Token dari DESIGN.md. Jangan menambah warna di luar daftar ini. */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0B1F3A;
+  --color-ink-muted: #4A5B73;
+  --color-blue: #1F5BD6;
+  --color-blue-deep: #0E3A8C;
+  --color-surface: #EAF1FD;
+  --color-line: #C7D7F5;
+  --color-field-border: #6B7C93;
+  --color-accent: #F2B705;
+  --color-ok: #1E7B45;
+  --color-danger: #B42318;
+}
+
+@layer base {
+  html { background: #FFFFFF; color: var(--color-ink); }
+  body { -webkit-font-smoothing: antialiased; }
+  a[href], button:not(:disabled), summary, select, label[for], [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Satu-satunya gradient di situs: panel "Kondisi sekarang" (titik fokus halaman). */
+.live-panel {
+  background: linear-gradient(135deg, var(--color-blue), var(--color-blue-deep));
+  box-shadow: 0 16px 32px -16px rgb(14 58 140 / 0.55);
+}
+/* Fokus keyboard di atas gradient biru: garis putih supaya tetap terlihat. */
+.live-panel :focus-visible { outline-color: #FFFFFF; }
+
+/* Angka live: geser kecil + crossfade saat nilai baru masuk (memberi tahu data baru diperbarui). */
+@keyframes value-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.value-in { animation: value-in 280ms ease-out; }
+
+/* Chip pompa: skala sekali saat status pompa berubah. */
+@keyframes chip-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.chip-pop { animation: chip-pop 200ms ease-out; transition: background-color 200ms, color 200ms; }
+
+/* Reveal sekali saat scroll, hanya di bagian "Cara kerja" Beranda. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
