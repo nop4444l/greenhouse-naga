@@ -39,8 +39,8 @@
     - PubSubClient (Nick O'Leary)          <- baru di v2
   Board: ESP32 core 3.x (esp32 by Espressif), pilih "DOIT ESP32 DEVKIT V1"
 
-  Kredensial WiFi & HiveMQ: salin secrets.example.h menjadi secrets.h lalu isi.
-  secrets.h TIDAK ikut ke GitHub.
+  Kredensial WiFi & HiveMQ: isi di bagian "WIFI & MQTT" di bawah.
+  PERHATIAN: repository GitHub publik. Jangan commit/push file ini setelah password asli diisi.
 
   Serial Monitor: 115200 baud
 */
@@ -51,7 +51,18 @@
 #include <WiFi.h>
 #include <NetworkClientSecure.h>
 #include <PubSubClient.h>
-#include "secrets.h"
+
+// ================== WIFI & MQTT (ISI DI SINI) ==================
+// Ganti teks di dalam kurung siku, tanda kutip tetap ada.
+// WiFi: ESP32 hanya bisa 2.4 GHz, nama harus persis sama (huruf besar-kecil & spasi).
+#define WIFI_SSID      "[nama WiFi]"
+#define WIFI_PASSWORD  "[password WiFi]"
+// HiveMQ Cloud: Cluster URL tanpa "mqtts://" dan tanpa port, contoh: abc123.s1.eu.hivemq.cloud
+#define MQTT_HOST      "[cluster URL HiveMQ]"
+#define MQTT_PORT      8883
+// Credentials dari HiveMQ Cloud > Access Management (bukan login akun HiveMQ)
+#define MQTT_USER      "[username MQTT ESP32]"
+#define MQTT_PASS      "[password MQTT ESP32]"
 
 // ================== PILIHAN HARDWARE ==================
 #define RELAY_ACTIVE_LOW  0   // 0 = relay ON saat sinyal HIGH (high trigger). Ubah ke 1 kalau terbalik

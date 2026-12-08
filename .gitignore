@@ -15,6 +15,3 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
-
-# Firmware: kredensial WiFi & MQTT
-secrets.h
