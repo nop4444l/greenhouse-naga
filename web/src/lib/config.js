@@ -4,6 +4,7 @@ export const SOIL_OFF_ABOVE = 45 // SOIL_OFF_ABOVE: pompa mati di nilai ini (%)
 export const PUMP_MAX_SECONDS = 20 // PUMP_MAX_ON_MS
 export const PUMP_COOLDOWN_MINUTES = 5 // PUMP_REST_MS
 export const MANUAL_MAX_SECONDS = 30 // MANUAL_MAX_MS
+export const REMOTE_MAX_SECONDS = 20 // REMOTE_MAX_MS (firmware v2)
 export const DHT_INTERVAL_SECONDS = 2.5 // DHT_INTERVAL
 export const SOIL_INTERVAL_SECONDS = 2 // SOIL_INTERVAL
 

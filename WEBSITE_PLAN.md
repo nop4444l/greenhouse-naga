@@ -302,9 +302,18 @@ export function useLatestReading() {
 - Pakai node **http request** (tidak perlu node tambahan):
   - Method `POST`, URL `[URL project]/rest/v1/readings`
   - Header: `apikey: [service_role key]`, `Authorization: Bearer [service_role key]`, `Content-Type: application/json`, `Prefer: return=minimal`
-- Alur: `mqtt in (greenhouse/naga/data)` → `json` → `delay/rate limit 1 pesan per 60 s` → `function` (ubah ke kolom tabel) → `http request`.
-- Kejadian pompa: deteksi perubahan `pump` (node `rbe`/filter) → insert ke `pump_events`.
-- Status LWT `greenhouse/naga/status` → update `device_status`.
+- Topik MQTT dari firmware v2 (`firmware/greenhouse_naga_v2/`):
+
+  | Topik | Arah | Isi | Tujuan di Supabase |
+  |---|---|---|---|
+  | `greenhouse/naga/data` | ESP32 → | JSON tiap 10 s: `temp_c, rh, soil_pct, soil_raw, pump_on, mode, tank_ok` (nama = kolom tabel, nilai gagal = `null`) | insert `readings` (1 per 60 s) |
+  | `greenhouse/naga/event` | ESP32 → | JSON saat pompa berubah: `state, source, reason` | insert `pump_events` |
+  | `greenhouse/naga/status` | ESP32 → (retained, LWT) | `online` / `offline` | update `device_status` |
+  | `greenhouse/naga/cmd` | → ESP32 | `ON` / `OFF` dari dashboard Node-RED (mode REMOTE, maks 20 s) | tidak disimpan |
+
+- Alur data: `mqtt in (greenhouse/naga/data)` → `json` → `delay/rate limit 1 pesan per 60 s` (buang pesan antara) → `http request` (JSON sudah sesuai kolom, tidak perlu node `function`).
+- Kejadian pompa: `mqtt in (greenhouse/naga/event)` → `json` → `http request` ke `pump_events`.
+- Status LWT `greenhouse/naga/status` → `function` (`{online: msg.payload === "online", updated_at: new Date().toISOString()}`) → `http request` `PATCH [URL project]/rest/v1/device_status?id=eq.1`.
 - Simpan service_role key di **environment variable/credential Node-RED**, bukan di dalam flow yang di-export.
 
 ## 11. Deploy ke Vercel

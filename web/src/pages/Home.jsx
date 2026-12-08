@@ -8,6 +8,7 @@ import {
   MANUAL_MAX_SECONDS,
   PUMP_COOLDOWN_MINUTES,
   PUMP_MAX_SECONDS,
+  REMOTE_MAX_SECONDS,
   SAVE_INTERVAL_SECONDS,
   SOIL_INTERVAL_SECONDS,
   SOIL_OFF_ABOVE,
@@ -35,7 +36,7 @@ const FLOW = [
   },
   {
     title: 'Mengirim data (firmware v2)',
-    text: `ESP32 mengirim data lewat MQTT ke HiveMQ Cloud. Node-RED menyimpannya ke database tiap ${SAVE_INTERVAL_SECONDS} detik, lalu website ini membacanya.`,
+    text: `ESP32 mengirim data lewat MQTT ke HiveMQ Cloud. Node-RED menyimpannya ke database tiap ${SAVE_INTERVAL_SECONDS} detik, lalu website ini membacanya. Dari dashboard Node-RED yang privat, pompa juga bisa dinyalakan jarak jauh, paling lama ${REMOTE_MAX_SECONDS} detik. Kalau WiFi putus, alat tetap menyiram seperti biasa.`,
   },
 ]
 
@@ -53,9 +54,9 @@ const COMPONENTS = [
 // Status pengembangan. Ganti "[sudah / belum]" dengan keadaan sebenarnya:
 // done: true = sudah jalan, done: false = belum, done: null = belum diisi.
 const PROGRESS = [
-  { item: 'Rangkaian sensor dan logika pompa (firmware v1.2)', done: null },
+  { item: 'Rangkaian sensor dan logika pompa (firmware v1.2)', done: true, note: 'Sudah jalan' },
   { item: 'Kalibrasi sensor tanah (nilai kering dan basah)', done: null },
-  { item: 'Firmware v2: WiFi dan MQTT ke HiveMQ Cloud', done: false, note: 'Belum dibuat' },
+  { item: 'Firmware v2: WiFi dan MQTT ke HiveMQ Cloud', done: false, note: 'Belum diuji di alat' },
   { item: 'Node-RED menyimpan data ke Supabase', done: null },
   { item: 'Database Supabase', done: true, note: 'Sudah dibuat' },
   { item: 'Website monitoring (halaman ini)', done: true, note: 'Sudah dibuat' },
