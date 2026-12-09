@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import StateMessage from './components/StateMessage.jsx'
-import About from './pages/About.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -14,7 +13,6 @@ const NAV = [
   { to: '/', label: 'Beranda', end: true },
   { to: '/monitoring', label: 'Monitoring' },
   { to: '/riwayat', label: 'Riwayat' },
-  { to: '/tentang', label: 'Tentang' },
 ]
 
 function ScrollToTop() {
@@ -44,10 +42,10 @@ export default function App() {
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <Link to="/" className="inline-flex min-h-11 items-center text-base font-bold text-ink hover:text-blue-deep">
-            Greenhouse Buah Naga Kuning
+            Greenhouse Buah Naga Palora Ekuador
           </Link>
           <nav aria-label="Navigasi utama">
-            <ul className="grid grid-cols-4 gap-1 sm:flex">
+            <ul className="grid grid-cols-3 gap-1 sm:flex">
               {NAV.map((item) => (
                 <li key={item.to}>
                   <NavLink to={item.to} end={item.end} className={(s) => `${navClass(s)} w-full`}>
@@ -66,18 +64,10 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/monitoring" element={<Monitoring />} />
             <Route path="/riwayat" element={<History />} />
-            <Route path="/tentang" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
-
-      <footer className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-ink-muted sm:px-6">
-          <p>Tugas akhir [Nama / NIM], Universitas Telkom.</p>
-          <p className="mt-1">Website ini hanya menampilkan data. Pompa tidak bisa dikendalikan dari sini.</p>
-        </div>
-      </footer>
     </div>
   )
 }

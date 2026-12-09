@@ -8,7 +8,6 @@ import {
   MANUAL_MAX_SECONDS,
   PUMP_COOLDOWN_MINUTES,
   PUMP_MAX_SECONDS,
-  REMOTE_MAX_SECONDS,
   SAVE_INTERVAL_SECONDS,
   SOIL_INTERVAL_SECONDS,
   SOIL_OFF_ABOVE,
@@ -36,7 +35,7 @@ const FLOW = [
   },
   {
     title: 'Mengirim data (firmware v2)',
-    text: `ESP32 mengirim data lewat MQTT ke HiveMQ Cloud. Node-RED menyimpannya ke database tiap ${SAVE_INTERVAL_SECONDS} detik, lalu website ini membacanya. Dari dashboard Node-RED yang privat, pompa juga bisa dinyalakan jarak jauh, paling lama ${REMOTE_MAX_SECONDS} detik. Kalau WiFi putus, alat tetap menyiram seperti biasa.`,
+    text: `ESP32 mengirim data langsung ke database Supabase lewat WiFi tiap ${SAVE_INTERVAL_SECONDS} detik, lalu website ini membacanya. Kejadian pompa dikirim setelah pompa mati, dengan waktu kejadian yang asli. Kalau WiFi putus, alat tetap menyiram seperti biasa.`,
   },
 ]
 
@@ -56,8 +55,8 @@ const COMPONENTS = [
 const PROGRESS = [
   { item: 'Rangkaian sensor dan logika pompa (firmware v1.2)', done: true, note: 'Sudah jalan' },
   { item: 'Kalibrasi sensor tanah (nilai kering dan basah)', done: null },
-  { item: 'Firmware v2: WiFi dan MQTT ke HiveMQ Cloud', done: false, note: 'Belum diuji di alat' },
-  { item: 'Node-RED menyimpan data ke Supabase', done: null },
+  { item: 'Firmware v2: kirim data lewat WiFi ke Supabase', done: false, note: 'Belum diuji di alat' },
+  { item: 'MQTT + Node-RED (kontrol pompa jarak jauh)', done: false, note: 'Ditunda' },
   { item: 'Database Supabase', done: true, note: 'Sudah dibuat' },
   { item: 'Website monitoring (halaman ini)', done: true, note: 'Sudah dibuat' },
   { item: 'Float switch untuk tangki air', done: false, note: 'Belum terpasang' },
@@ -84,9 +83,9 @@ export default function Home() {
     <>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-5 lg:pt-2">
-          <h1 className="text-3xl leading-tight font-bold text-ink sm:text-4xl">Greenhouse Buah Naga Kuning</h1>
+          <h1 className="text-3xl leading-tight font-bold text-ink sm:text-4xl">Greenhouse Buah Naga Palora Ekuador</h1>
           <p className="mt-4 text-lg text-ink-muted">
-            Alat tugas akhir ini mengukur suhu, kelembapan udara, dan kelembapan tanah di greenhouse buah naga kuning,
+            Alat tugas akhir ini mengukur suhu, kelembapan udara, dan kelembapan tanah di greenhouse buah naga Palora Ekuador,
             menyalakan pompa penyiram sendiri saat tanah mulai kering, dan menampilkan datanya di sini untuk dosen
             penguji maupun pengunjung umum.
           </p>

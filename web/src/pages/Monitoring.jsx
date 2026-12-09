@@ -16,8 +16,8 @@ export default function Monitoring() {
     <>
       <h1 className="text-3xl font-bold text-ink">Monitoring</h1>
       <p className="mt-2 max-w-2xl text-ink-muted">
-        Data langsung dari greenhouse. Halaman ini hanya menampilkan data; pompa dikendalikan dari dashboard Node-RED
-        yang tidak dibuka untuk publik.
+        Data langsung dari greenhouse, diperbarui tiap 60 detik. Halaman ini hanya menampilkan data; pompa
+        dikendalikan oleh alat itu sendiri.
       </p>
 
       <div className="mt-8">
